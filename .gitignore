@@ -1,0 +1,5 @@
+.DS_Store
+.idea/
+.vscode/
+deploy/server
+.claude/scheduled_tasks.lock

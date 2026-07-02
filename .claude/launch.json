@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hlive-docs",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "go build -o ./deploy/server . && cd deploy && ./server"
+      ],
+      "port": 3000,
+      "autoPort": true
+    }
+  ]
+}
