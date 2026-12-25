@@ -2,6 +2,7 @@ package examples
 
 import (
 	"context"
+	"crypto/rand"
 	"errors"
 	"log"
 	"net/http"
@@ -9,7 +10,6 @@ import (
 
 	l "github.com/SamHennessy/hlive"
 	. "github.com/SamHennessy/hlive/hhtml"
-	"github.com/rs/xid"
 )
 
 // SessionDemo serves a live, interactive instance of the Session example for
@@ -58,7 +58,8 @@ func sessionMiddleware(h http.HandlerFunc) http.HandlerFunc {
 
 		switch {
 		case errors.Is(err, http.ErrNoCookie):
-			sessionID = xid.New().String()
+			// Anyone who can guess this can see the user's data
+			sessionID = rand.Text()
 
 			http.SetCookie(w,
 				&http.Cookie{Name: cookieName, Value: sessionID, Path: "/", SameSite: http.SameSiteStrictMode})

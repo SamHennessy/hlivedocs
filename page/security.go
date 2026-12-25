@@ -88,6 +88,18 @@ http.Handle("/", ownFramesOnly(l.NewPageServer(home)))`),
 			l.T("p", "Use ", inlineCode("'none'"), " instead of ", inlineCode("'self'"), " if you don't use frames at all."),
 		),
 
+		l.T("section", l.Class("content-section"), l.Attrs{"id": "session-id"},
+			l.T("h2", "Keep Session IDs Secret"),
+			l.T("p",
+				"Each ", l.T("a", l.Attrs{"href": "/concepts#pagesession"}, inlineCode("PageSession")), " has a random ID that can't be guessed. "+
+					"The browser uses it to ", l.T("a", l.Attrs{"href": "/concepts#reconnecting"}, "reconnect"), " to its session, so anyone who has "+
+					"it can take over the session until it ends. HLive doesn't put it in URLs, and only logs the first 8 characters.",
+			),
+			l.T("p",
+				"If you use ", inlineCode("page.GetSessionID()"), ", don't show it to other users, and don't log all of it.",
+			),
+		),
+
 		l.T("section", l.Class("content-section"), l.Attrs{"id": "compression"},
 			l.T("h2", "Compression and Secrets"),
 			l.T("p",
