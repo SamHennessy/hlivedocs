@@ -56,7 +56,8 @@ func ClaudeCodePlugin() *l.Page {
 					l.T("code", l.Class("inline-code"), "hlive-core"), " — the core API: the ",
 					l.T("code", l.Class("inline-code"), "l.T"), "/", l.T("code", l.Class("inline-code"), "l.C"), "/",
 					l.T("code", l.Class("inline-code"), "l.CM"), " builders, ", l.T("code", l.Class("inline-code"), "l.On"),
-					" event handling, ", l.T("code", l.Class("inline-code"), "l.Box"), " reactive state, page/server setup, and the "+
+					" event handling, ", l.T("code", l.Class("inline-code"), "l.Box"), " reactive state, slow work with ", l.T("code", l.Class("inline-code"), "l.Async"), " and ",
+					l.T("code", l.Class("inline-code"), "l.Do"), ", page/server setup, and the "+
 						"SSR-vs-WebSocket lifecycle and tree-diff gotchas covered on the ", l.T("a", l.Attrs{"href": "/concepts"}, "Concepts"), " page.",
 				),
 				l.T("li",

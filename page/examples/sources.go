@@ -5,6 +5,12 @@ import _ "embed"
 //go:embed animation_demo.go
 var animationSource string
 
+//go:embed sortable_list_demo.go
+var sortableListSource string
+
+//go:embed background_work_demo.go
+var backgroundWorkSource string
+
 //go:embed diff_apply_demo.go
 var callbackSource string
 

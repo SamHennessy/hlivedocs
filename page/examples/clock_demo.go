@@ -70,16 +70,16 @@ func (c *clock) Mount(ctx context.Context) {
 
 				return
 			case t := <-c.tick.C:
-				c.timeStr.Set(t.String())
-
-				l.RenderComponent(ctx, c)
+				// We're not on the session loop here, so use Do to change the page. It will render when it's done.
+				l.Do(ctx, func(context.Context) {
+					c.timeStr.Set(t.String())
+				})
 			}
 		}
 	}()
 }
 
-// Unmount
-// Will be called after the page session is deleted
+// Unmount is called when the clock is removed from the page, or after the page session has ended
 func (c *clock) Unmount(_ context.Context) {
 	log.Println("DEBU: stop tick")
 

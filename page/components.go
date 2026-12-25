@@ -52,7 +52,11 @@ func siteNav() []navSection {
 		{
 			title: "Guide",
 			links: []navLink{
+				{"How It Works", "/how-it-works"},
 				{"Concepts", "/concepts"},
+				{"Plugins", "/plugins"},
+				{"Debugging", "/debugging"},
+				{"Security", "/security"},
 				{"Known Issues", "/known-issues"},
 				{"Inspiration", "/inspiration"},
 				{"Similar Projects", "/similar-projects"},
@@ -67,6 +71,8 @@ func siteNav() []navSection {
 		{
 			title: "Demos",
 			links: []navLink{
+				{"Overview", "/demos"},
+				{"Data Table", "/demos/data-table"},
 				{"10,000 Clickers", "/demos/clickers"},
 			},
 		},
@@ -79,6 +85,8 @@ func siteNav() []navSection {
 				{"Diff Apply", "/examples/diff-apply"},
 				{"Animation", "/examples/animation"},
 				{"Clock", "/examples/clock"},
+				{"Background Work", "/examples/background-work"},
+				{"Sortable List", "/examples/sortable-list"},
 				{"File Upload", "/examples/file-upload"},
 				{"Initial Sync", "/examples/initial-sync"},
 				{"Local Render", "/examples/local-render"},
@@ -96,6 +104,7 @@ func siteNav() []navSection {
 				{"Component List", "/hlivekit/component-list"},
 				{"Component Get Nodes", "/hlivekit/component-get-nodes"},
 				{"Focus", "/hlivekit/focus"},
+				{"Reset Field", "/hlivekit/reset-field"},
 				{"Diff Apply", "/hlivekit/diff-apply"},
 				{"Element Visibility", "/hlivekit/element-visibility"},
 				{"Scroll", "/hlivekit/scroll"},

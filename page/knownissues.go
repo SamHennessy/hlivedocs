@@ -38,8 +38,29 @@ func KnownIssues() *l.Page {
 			),
 		),
 
+		l.T("section", l.Class("content-section"), l.Attrs{"id": "fields"},
+			l.T("h2", "Changing Fields the User Has Changed"),
+			l.T("p",
+				"HLive doesn't know what the user has entered in a field, so setting it to the value that the server already has does nothing. "+
+					"Use ", l.T("a", l.Attrs{"href": "/hlivekit/reset-field"}, "Reset Field"), " to clear or reset one.",
+			),
+		),
+
+		l.T("section", l.Class("content-section"), l.Attrs{"id": "goroutine-panics"},
+			l.T("h2", "Panics in Your Goroutines"),
+			l.T("p",
+				"A panic in an event handler only disconnects the user it happened to. A panic in a goroutine that you started with ",
+				inlineCode("go"), " stops the whole server, and disconnects everyone. Go doesn't give HLive a way to catch it.",
+			),
+			l.T("p",
+				"Use ", l.T("a", l.Attrs{"href": "/concepts#async"}, inlineCode("hlive.Async")), " for background work where you can, as it "+
+					"turns a panic into an error. For a goroutine that keeps running, like a ticker, change the page inside ",
+				l.T("a", l.Attrs{"href": "/concepts#do"}, inlineCode("hlive.Do")), ". A panic in there will only end that user's session.",
+			),
+		),
+
 		l.T("div", l.Class("pagination"),
-			l.T("a", l.Attrs{"href": "/concepts"}, "← Concepts"),
+			l.T("a", l.Attrs{"href": "/security"}, "← Security"),
 			l.T("a", l.Attrs{"href": "/inspiration"}, "Inspiration →"),
 		),
 	)

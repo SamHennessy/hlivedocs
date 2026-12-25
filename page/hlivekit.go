@@ -13,9 +13,10 @@ type hkFeature struct {
 // hkFeatures lists every HLiveKit feature page, in reading order.
 func hkFeatures() []hkFeature {
 	return []hkFeature{
-		{"/hlivekit/component-list", "Component List", "Manage a dynamic collection of components, like the rows of a table, without leaking memory."},
+		{"/hlivekit/component-list", "Component List", "Manage a dynamic collection of components, like the rows of a table."},
 		{"/hlivekit/component-get-nodes", "Component Get Nodes", "Swap in a custom GetNodes function when a component's children can't be fixed at construction time."},
 		{"/hlivekit/focus", "Focus", "Give an input browser focus from the server, with no JavaScript of your own."},
+		{"/hlivekit/reset-field", "Reset Field", "Clear or reset an input, textarea, or select after the user has changed it."},
 		{"/hlivekit/diff-apply", "Diff Apply", "Run server-side logic the instant a DOM change actually lands in the browser."},
 		{"/hlivekit/element-visibility", "Element Visibility", "Fire a server handler when an element scrolls into or out of the viewport."},
 		{"/hlivekit/scroll", "Scroll", "Move the browser's scroll position from the server, either to an element or to a pixel offset."},
