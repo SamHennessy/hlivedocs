@@ -23,6 +23,7 @@ func main() {
 	http.Handle("/how-it-works", l.NewPageServer(page.HowItWorks))
 	http.Handle("/plugins", l.NewPageServer(page.Plugins))
 	http.Handle("/debugging", l.NewPageServer(page.Debugging))
+	http.Handle("/security", l.NewPageServer(page.Security))
 	http.Handle("/known-issues", l.NewPageServer(page.KnownIssues))
 	http.Handle("/inspiration", l.NewPageServer(page.Inspiration))
 	http.Handle("/similar-projects", l.NewPageServer(page.SimilarProjects))

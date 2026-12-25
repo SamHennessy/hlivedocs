@@ -20,7 +20,7 @@ func Debugging() *l.Page {
 						"handler, or a component that's on more than one page. Look here first. It's written to stderr as text.",
 				),
 				l.T("li",
-					inlineCode("hlive.Logger"), " is for problems while running, like a panic or a message that's too large. Keep this one in "+
+					inlineCode("hlive.Logger"), " is for problems while running, like a panic, or a connection that was refused. Keep this one in "+
 						"production. It's written to stderr as JSON.",
 				),
 				l.T("li",
@@ -121,12 +121,18 @@ page.SetLogger(logger)`),
 				l.T("li",
 					l.T("strong", "\"You've been disconnected\" is shown straight away. "), "There was probably a panic. It's in the logs, with a stack trace.",
 				),
+				l.T("li",
+					l.T("strong", "\"Reconnecting…\" is shown soon after the page loads. "), "The browser can't connect. Look for \"websocket refused\" "+
+						"in the logs. If it says \"request origin not allowed\", see ",
+					l.T("a", l.Attrs{"href": "/security#proxies"}, "If You Use a Proxy"), ". If it says \"'upgrade' token not found\", you have a "+
+						"proxy that isn't passing on WebSockets.",
+				),
 			),
 		),
 
 		l.T("div", l.Class("pagination"),
 			l.T("a", l.Attrs{"href": "/plugins"}, "← Plugins"),
-			l.T("a", l.Attrs{"href": "/known-issues"}, "Known Issues →"),
+			l.T("a", l.Attrs{"href": "/security"}, "Security →"),
 		),
 	)
 

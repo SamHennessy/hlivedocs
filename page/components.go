@@ -56,6 +56,7 @@ func siteNav() []navSection {
 				{"Concepts", "/concepts"},
 				{"Plugins", "/plugins"},
 				{"Debugging", "/debugging"},
+				{"Security", "/security"},
 				{"Known Issues", "/known-issues"},
 				{"Inspiration", "/inspiration"},
 				{"Similar Projects", "/similar-projects"},
