@@ -72,9 +72,34 @@ func allExamples() []example {
 			subtitle: "Push DOM changes from the server without any user interaction.",
 			description: []string{
 				"Push browser DOM changes from the server without the need for a user to interact with the page.",
+				"The ticker runs in its own goroutine, so it uses hlive.Do to change the page. That runs the change on the session loop, where it can't overlap an event handler, and then renders the page.",
 			},
 			demoHeight: "390px",
 			source:     clockSource,
+		},
+		{
+			slug:     "background-work",
+			title:    "Background Work",
+			group:    "Advanced",
+			subtitle: "Do something slow, and show its progress, while the page keeps working.",
+			description: []string{
+				"Event handlers for a page run one at a time, so a slow one would stop the page from responding. This example uses hlive.Async to do the slow work in the background, and to update the page with the result or an error when it's done.",
+				"While it's working it uses hlive.Do to update the progress bar. Click the counter at the same time to see that the page is still responding.",
+			},
+			demoHeight: "570px",
+			source:     backgroundWorkSource,
+		},
+		{
+			slug:     "sortable-list",
+			title:    "Sortable List",
+			group:    "Advanced",
+			subtitle: "Add, remove, and reorder rows without losing what's been typed into them.",
+			description: []string{
+				"Each row is a component that's kept between renders. HLive finds it by its ID, so when the order changes the row is moved in the browser instead of being changed into a different one.",
+				"Type a note in a few rows and then use the buttons. To see that you don't lose focus either, turn on the timer and keep typing.",
+			},
+			demoHeight: "760px",
+			source:     sortableListSource,
 		},
 		{
 			slug:     "file-upload",
@@ -84,6 +109,7 @@ func allExamples() []example {
 			description: []string{
 				"Use a file input to get information about a file before uploading it. Then trigger a file upload from the server when you're ready.",
 				"The file is uploaded via WebSocket as a binary (not base64 encoded) object.",
+				"The size is checked before the upload starts, so that a file that's too large gets a message. The page server's MaxMessageSize is there to enforce it, by disconnecting a browser that sends more anyway.",
 			},
 			demoHeight: "975px",
 			source:     fileUploadSource,
@@ -156,7 +182,7 @@ func allExamples() []example {
 			subtitle: "Update the browser optimistically before the server responds.",
 			description: []string{
 				"Preempt lets the browser update optimistically before the server responds, instead of waiting on the round trip.",
-				"The handler behind the first button sleeps for two seconds to simulate a slow operation; hlivekit.PreemptDisableOn disables the button in the browser immediately on click, before the event even reaches the server. The second button has no such binding, so it stays clickable — and quietly queues up multiple pending increments — for the full two seconds.",
+				"Both buttons take two seconds to update their count, to simulate a slow operation. They use hlive.Async so that the rest of the page isn't held up. On the first button, hlivekit.PreemptDisableOn disables the button in the browser immediately on click, before the event even reaches the server, and it's enabled again when the work is done. The second button has no such binding, so it stays clickable, and every extra click starts the work again.",
 				"Click both buttons a few times to see the difference.",
 			},
 			demoHeight: "510px",

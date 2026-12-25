@@ -4,21 +4,30 @@ import l "github.com/SamHennessy/hlive"
 
 func HLiveKitComponentList() *l.Page {
 	return hkPage("Component List", "Component List", "/hlivekit/component-list",
-		hkPageHeader("Component List", "Manage a dynamic collection of components, like the rows of a table, without leaking memory."),
+		hkPageHeader("Component List", "Manage a dynamic collection of components, like the rows of a table."),
 
 		l.T("section", l.Class("content-section"), l.Attrs{"id": "overview"},
 			l.T("h2", "Overview"),
 			l.T("p",
 				l.T("code", l.Class("inline-code"), "hlivekit.ComponentList"), " holds a growing and shrinking set of child components — "+
-					"search results, table rows, chat messages, anything added and removed at runtime. The problem it solves is cleanup: every "+
+					"search results, table rows, chat messages, anything added and removed at runtime. It keeps track of them for you, and "+
+					"tells them when they're removed. Every "+
 					"item you add is required to be an ", l.T("code", l.Class("inline-code"), "l.Teardowner"), " (what you get back from ",
 				l.T("code", l.Class("inline-code"), "l.CM"), "), and the list calls ", l.T("code", l.Class("inline-code"), "Teardown"),
-				" on an item the moment it's removed. Skip the list and manage a plain slice yourself, and it's easy to leave event bindings "+
-					"and mount state behind every time a row disappears.",
+				" on an item the moment it's removed. ", l.T("a", l.Attrs{"href": "/hlivekit/pubsub"}, "PubSub"), " needs this to know that an "+
+					"item won't be used again, so that it can unsubscribe it.",
 			),
 			l.T("p",
-				"For lists whose items don't need any cleanup — static rows you never remove, say — there's a lighter-weight ",
-				l.T("code", l.Class("inline-code"), "hlivekit.ComponentListSimple"), ", which skips the teardown bookkeeping entirely.",
+				"Items are matched by their component ID, so adding or removing one doesn't change any of the others in the browser. See ",
+				l.T("a", l.Attrs{"href": "/concepts#lists"}, "Lists"), " for how this works. If the rows are only a view of some data, like a "+
+					"page of search results, it can be faster to ",
+				l.T("a", l.Attrs{"href": "/concepts#reuse-components"}, "reuse the same components"), " and change what's in them.",
+			),
+			l.T("p",
+				"You don't need a list for ", inlineCode("Unmount"), " to be called, or for event bindings to be cleaned up. The page does that "+
+					"for ", l.T("a", l.Attrs{"href": "/concepts#unmount"}, "any component that leaves it"), ". If your items don't use PubSub, or "+
+					"a teardown function of their own, there's a lighter-weight ",
+				l.T("code", l.Class("inline-code"), "hlivekit.ComponentListSimple"), ", which doesn't call ", inlineCode("Teardown"), ".",
 			),
 		),
 
@@ -38,7 +47,7 @@ func HLiveKitComponentList() *l.Page {
 				"A to-do list where each task is its own component with its own edit/delete buttons and event bindings. Tasks come and go as "+
 					"the user adds and deletes them, so each one needs to be an ", l.T("code", l.Class("inline-code"), "l.CM"), " component ("+
 					"a ", l.T("code", l.Class("inline-code"), "Teardowner"), "), and ", l.T("code", l.Class("inline-code"), "ComponentList"),
-				" makes sure deleting a task also cleans up everything that task registered.",
+				" makes sure that deleting a task also calls its ", inlineCode("Teardown"), ".",
 			),
 		),
 
@@ -48,14 +57,14 @@ func HLiveKitComponentList() *l.Page {
 			highlightBlock("go", `taskList := hlivekit.NewComponentList("div")
 
 func addTask(label string) {
-	// A ComponentMountable satisfies Teardowner, so the list can clean it up later.
+	// A ComponentMountable satisfies Teardowner, so it can be added to the list.
 	task := l.NewComponentMountable("div")
 
 	task.Add(
 		Span(label), " ",
 		Button("Delete", l.On("click", func(_ context.Context, _ l.Event) {
-			// Removes the item and calls its Teardown, releasing its
-			// event bindings and mount state.
+			// Removes the item and calls its Teardown. After the next
+			// render, the page drops its event bindings.
 			taskList.RemoveItems(task)
 		})),
 	)

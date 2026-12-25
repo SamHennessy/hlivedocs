@@ -22,27 +22,48 @@ func HLiveKitPreemptDisable() *l.Page {
 			l.T("ul",
 				l.T("li", l.T("code", l.Class("inline-code"), "hlivekit.PreemptDisableOn(eb *l.EventBinding) *l.ElementGroup"), " — wrap a click binding so its component disables itself the instant it's clicked."),
 			),
+			l.T("ul",
+				l.T("li", "A submit button still submits its form."),
+				l.T("li",
+					"With ", inlineCode("l.OnOnce"), ", the button is only disabled once. If you turn it back on it stays on.",
+				),
+			),
 		),
 
 		l.T("section", l.Class("content-section"), l.Attrs{"id": "use-case"},
 			l.T("h2", "Use case"),
 			l.T("p",
-				"A checkout \"Place Order\" button behind a slow payment call: without preempt-disable, an impatient double-click can fire "+
-					"the handler twice before the first response comes back. Disabling the button on the very first click removes that "+
+				"A checkout \"Place Order\" button behind a slow payment call: without preempt-disable, an impatient double-click will run "+
+					"the handler twice, and place two orders. Disabling the button on the very first click removes that "+
 					"failure mode without you writing any client-side debounce logic.",
+			),
+			l.T("p",
+				"Disabling the button doesn't stop a slow handler from holding up the rest of the page. Use ",
+				l.T("a", l.Attrs{"href": "/concepts#async"}, inlineCode("hlive.Async")), " for the slow part. The button stays disabled until "+
+					"you turn it back on, so do that when the work has finished.",
 			),
 		),
 
 		l.T("section", l.Class("content-section"), l.Attrs{"id": "code-sample"},
 			l.T("h2", "Code sample"),
 			l.T("p", "Adapted from the ", l.T("a", l.Attrs{"href": "/examples/preempt"}, "Preempt example"), ":"),
-			highlightBlock("go", `Button("Place Order",
-	hlivekit.PreemptDisableOn(l.On("click", func(ctx context.Context, e l.Event) {
-		// The button is already disabled in the browser by the time
-		// this handler starts running.
-		placeOrder()
-	})),
-)`),
+			highlightBlock("go", `btn := l.C("button", "Place Order")
+
+btn.Add(hlivekit.PreemptDisableOn(l.On("click", func(ctx context.Context, _ l.Event) {
+	// The button is already disabled in the browser by the time
+	// this handler starts running.
+	l.Async(ctx, placeOrder, func(_ context.Context, order Order, err error) {
+		if err != nil {
+			message.Set("Your order wasn't placed, please try again.")
+			// Let them try again
+			btn.Add(l.AttrsOff{"disabled"})
+
+			return
+		}
+
+		message.Set("Thank you! Your order number is " + order.Number)
+	})
+})))`),
 		),
 	)
 }

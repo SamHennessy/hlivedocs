@@ -150,7 +150,7 @@ func Clickers() *l.PageServer {
 		})
 
 		// Unmount
-		// Will be called after the page session is deleted
+		// Called when the page session has ended, as this is never removed from the page
 		clickerBox.SetUnmount(func(ctx context.Context) {
 			run.Set(false)
 		})
@@ -214,6 +214,8 @@ func Clickers() *l.PageServer {
 	ps := l.NewPageServer(f)
 	// Kill the page session 1 second after the tab is closed
 	ps.Sessions.DisconnectTimeout = time.Second
+	// All of the buttons are sent as messages, and they're much smaller when compressed
+	ps.Upgrader.EnableCompression = true
 
 	return ps
 }

@@ -26,6 +26,13 @@ func HLiveKitPubSub() *l.Page {
 					"from being shared across every session on the server, so one user's action can push an update to every other connected "+
 					"session's components in real time.",
 			),
+			l.T("div", l.Class("note-box"),
+				l.T("p",
+					l.T("strong", "More than one server: "), inlineCode("PubSub"), " is in memory, so it only reaches users on the same "+
+						"server. To reach everyone, send your messages through something that all of your servers share, such as Redis or "+
+						"NATS, and have each server publish what it receives.",
+				),
+			),
 		),
 
 		l.T("section", l.Class("content-section"), l.Attrs{"id": "api"},
@@ -38,6 +45,31 @@ func HLiveKitPubSub() *l.Page {
 				l.T("li", l.T("code", l.Class("inline-code"), "hlivekit.NewSub(fn func(QueueMessage)) SubscribeFunc"), " — wrap a plain function as a ", l.T("code", l.Class("inline-code"), "QueueSubscriber"), "."),
 				l.T("li", "A component opts in by implementing ", l.T("code", l.Class("inline-code"), "PubSubMount(ctx context.Context, pubSub *PubSub)"), " (and, if it also embeds ", l.T("code", l.Class("inline-code"), "l.Teardowner"), ", cleans itself up automatically when removed from a ", l.T("a", l.Attrs{"href": "/hlivekit/component-list"}, "ComponentList"), ")."),
 			),
+		),
+
+		l.T("section", l.Class("content-section"), l.Attrs{"id": "between-sessions"},
+			l.T("h2", "Updating other sessions"),
+			l.T("p",
+				inlineCode("Publish"), " calls each subscriber before it returns. On a single page that's simple, everything happens in the "+
+					"publisher's event handler. When a bus is shared between sessions, it means that your subscriber is run by another user's "+
+					"handler, possibly at the same time as one of your own.",
+			),
+			l.T("p",
+				"Use ", l.T("a", l.Attrs{"href": "/concepts#do"}, inlineCode("hlive.Do")), " with the context from ", inlineCode("PubSubMount"),
+				" to run the change on your page's own session loop. It also renders your page, and the publisher doesn't have to wait for it:",
+			),
+			highlightBlock("go", `func (c *chat) PubSubMount(ctx context.Context, pubSub *hlivekit.PubSub) {
+	sub := hlivekit.NewSub(func(m hlivekit.QueueMessage) {
+		l.Do(ctx, func(context.Context) {
+			c.latest.Set(m.Value.(string))
+		})
+	})
+
+	pubSub.Subscribe(sub, "chat_message")
+
+	// The bus will outlive this page, so stop listening when the session ends
+	context.AfterFunc(ctx, func() { pubSub.Unsubscribe(sub, "chat_message") })
+}`),
 		),
 
 		l.T("section", l.Class("content-section"), l.Attrs{"id": "use-case"},

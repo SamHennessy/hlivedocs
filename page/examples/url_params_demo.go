@@ -58,7 +58,7 @@ func urlParamsPage() *l.Page {
 
 	page.DOM().Body().Add(
 		cm,
-		P("You will see the extra 'hlive' parameter that HLive adds on when establishing a WebSocket connection."),
+		P("You will also see 'hlive', 'hresume', and 'hhash'. HLive adds these when it makes the WebSocket connection."),
 	)
 
 	return page

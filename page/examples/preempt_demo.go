@@ -23,10 +23,15 @@ func PreemptDemo() *l.Page {
 	btnWith := l.C("button", countWith)
 
 	btnWith.Add(hlivekit.PreemptDisableOn(l.On("click",
-		func(_ context.Context, _ l.Event) {
-			time.Sleep(2 * time.Second)
-			countWith.Lock(func(v int) int { return v + 1 })
-			btnWith.Add(l.AttrsOff{"disabled"})
+		func(ctx context.Context, _ l.Event) {
+			l.Async(ctx, slowOperation, func(_ context.Context, add int, err error) {
+				// Always enable the button, so the user can try again after an error
+				btnWith.Add(l.AttrsOff{"disabled"})
+
+				if err == nil {
+					countWith.Lock(func(v int) int { return v + add })
+				}
+			})
 		}),
 	))
 
@@ -35,9 +40,12 @@ func PreemptDemo() *l.Page {
 	btnWithout := l.C("button", countWithout)
 
 	btnWithout.Add(l.On("click",
-		func(_ context.Context, _ l.Event) {
-			time.Sleep(2 * time.Second)
-			countWithout.Lock(func(v int) int { return v + 1 })
+		func(ctx context.Context, _ l.Event) {
+			l.Async(ctx, slowOperation, func(_ context.Context, add int, err error) {
+				if err == nil {
+					countWithout.Lock(func(v int) int { return v + add })
+				}
+			})
 		}),
 	)
 
@@ -47,7 +55,7 @@ func PreemptDemo() *l.Page {
 			P("Update the client side DOM before the server side."),
 		),
 		Main(
-			P("The handler will sleep for 2 seconds to simulate a long processing time. "+
+			P("Each click starts 2 seconds of work, to simulate a long processing time. "+
 				"The first button will be disabled in the browser first to prevent extra clicks. Now click the "+
 				"buttons as many times as you can to see the difference"),
 			"Clicks With: ",
@@ -59,4 +67,15 @@ func PreemptDemo() *l.Page {
 	)
 
 	return page
+}
+
+// slowOperation is a stand in for something like taking a payment. It returns how much to add to the count.
+func slowOperation(ctx context.Context) (int, error) {
+	select {
+	case <-ctx.Done():
+		// The user has gone
+		return 0, ctx.Err()
+	case <-time.After(2 * time.Second):
+		return 1, nil
+	}
 }
