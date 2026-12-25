@@ -52,7 +52,10 @@ func siteNav() []navSection {
 		{
 			title: "Guide",
 			links: []navLink{
+				{"How It Works", "/how-it-works"},
 				{"Concepts", "/concepts"},
+				{"Plugins", "/plugins"},
+				{"Debugging", "/debugging"},
 				{"Known Issues", "/known-issues"},
 				{"Inspiration", "/inspiration"},
 				{"Similar Projects", "/similar-projects"},

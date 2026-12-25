@@ -60,7 +60,7 @@ func KnownIssues() *l.Page {
 		),
 
 		l.T("div", l.Class("pagination"),
-			l.T("a", l.Attrs{"href": "/concepts"}, "← Concepts"),
+			l.T("a", l.Attrs{"href": "/debugging"}, "← Debugging"),
 			l.T("a", l.Attrs{"href": "/inspiration"}, "Inspiration →"),
 		),
 	)
