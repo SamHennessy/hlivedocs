@@ -20,6 +20,11 @@
     --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
+/* Keep what's linked to out from under the sticky header */
+html {
+    scroll-padding-top: 96px;
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background: linear-gradient(135deg, var(--bg-primary) 0%, #1a202c 100%);
